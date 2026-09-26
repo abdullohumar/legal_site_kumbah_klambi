@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi — Kumbah Klambi</title>
+<style>
+  :root{
+    --bg:#FAF8F3;
+    --surface:#FFFFFF;
+    --border:#E7E1D3;
+    --text:#211D14;
+    --muted:#6E6656;
+    --gold:#B3860A;
+    --gold-soft:#FBF0CE;
+    --blue:#2A5C99;
+    --blue-soft:#E7EFFA;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15130E;
+      --surface:#1D1A13;
+      --border:#332E20;
+      --text:#F3EFE3;
+      --muted:#A99F87;
+      --gold:#F0C331;
+      --gold-soft:#3A3016;
+      --blue:#7FB0EE;
+      --blue-soft:#1B2A3D;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.6;
+    padding-inline:20px;
+    padding-block:24px 40px;
+  }
+  h1,h2{
+    font-family:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  a{color:var(--blue);}
+
+  .wrap{max-width:720px;margin-inline:auto;}
+
+  header.top{
+    padding-block:0 12px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:28px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(155deg,var(--gold),#8F6906);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;flex:none;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.2;}
+  .brand-text b{font-family:"Manrope",sans-serif;font-size:15px;}
+  .brand-text span{font-size:12px;color:var(--muted);}
+
+  .hero{padding-block:6px 8px;}
+  .hero h1{font-size:28px;font-weight:800;margin:0 0 6px;}
+  .hero p.meta{margin:0;color:var(--muted);font-size:13px;}
+
+  nav.toc{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin:22px 0 32px;
+  }
+  nav.toc a{
+    font-size:12.5px;
+    text-decoration:none;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:6px 10px;
+    border-radius:100px;
+  }
+  nav.toc a:hover{border-color:var(--gold);}
+
+  section{
+    padding-block:22px;
+    border-top:1px solid var(--border);
+    scroll-margin-top:16px;
+  }
+  section:first-of-type{border-top:none;padding-top:0;}
+
+  .num{
+    display:inline-block;
+    font-family:"Manrope",sans-serif;
+    font-size:12px;
+    font-weight:700;
+    color:var(--gold);
+    background:var(--gold-soft);
+    padding:2px 8px;
+    border-radius:6px;
+    margin-bottom:8px;
+  }
+  h2{font-size:19px;font-weight:800;margin:0 0 10px;}
+  p{margin:0 0 12px;color:var(--text);}
+  ul,ol{margin:0 0 12px;padding-left:20px;}
+  li{margin-bottom:6px;}
+  li::marker{color:var(--gold);font-weight:700;}
+
+  table.data-map{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    margin:14px 0 6px;
+  }
+  table.data-map th,table.data-map td{
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid var(--border);
+    vertical-align:top;
+  }
+  table.data-map th{
+    color:var(--muted);
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .wrap-table{overflow-x:auto;}
+
+  .pill{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:100px;
+    background:var(--blue-soft);
+    color:var(--blue);
+    white-space:nowrap;
+  }
+  .pill.keep{background:var(--gold-soft);color:var(--gold);}
+
+  .callout{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--gold);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .callout b{color:var(--text);}
+
+  .steps{
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+    margin: 14px 0;
+  }
+  .steps li{
+    counter-increment: step;
+    position: relative;
+    padding-left: 38px;
+    margin-bottom: 14px;
+  }
+  .steps li::before{
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #1A1400;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps b{display:block;color:var(--text);margin-bottom:2px;}
+
+  footer{
+    margin-top:36px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
+  }
+  footer .contact{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:10px;
+  }
+  footer .contact a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:8px 12px;
+    border-radius:10px;
+    color:var(--text);
+    text-decoration:none;
+    font-weight:600;
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">🧺</div>
+      <div class="brand-text">
+        <b>Kumbah Klambi</b>
+        <span>Kebijakan Privasi</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Kebijakan Privasi</h1>
+    <p class="meta">Berlaku sejak 20 September 2026 · Aplikasi Kumbah Klambi (kasir &amp; manajemen laundry)</p>
+  </div>
+
+  <nav class="toc">
+    <a href="#ringkas">Ringkasan</a>
+    <a href="#data">Data yang dikumpulkan</a>
+    <a href="#peran">Peran pengendali data</a>
+    <a href="#tujuan">Tujuan penggunaan</a>
+    <a href="#penyimpanan">Penyimpanan &amp; keamanan</a>
+    <a href="#berbagi">Berbagi data</a>
+    <a href="#retensi">Retensi &amp; penghapusan</a>
+    <a href="#izin">Izin perangkat</a>
+    <a href="#hapus-akun">Hapus akun &amp; hak Anda</a>
+    <a href="#anak">Pengguna anak</a>
+    <a href="#perubahan">Perubahan kebijakan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section id="ringkas">
+    <span class="num">Ringkasan</span>
+    <h2>Yang perlu Anda tahu dalam 30 detik</h2>
+    <p>
+      Kumbah Klambi adalah aplikasi kasir untuk usaha laundry. Penggunanya adalah pemilik usaha
+      (admin) dan karyawan (kasir) — bukan pelanggan laundry itu sendiri. Data yang kami simpan
+      adalah data operasional usaha: akun staf, data pelanggan laundry yang diinput staf, dan
+      riwayat transaksi. Kami <b>tidak</b> memasang iklan, <b>tidak</b> memakai pelacak analitik
+      pihak ketiga, <b>tidak</b> melacak lokasi GPS, dan <b>tidak</b> menjual data ke siapa pun.
+    </p>
+  </section>
+
+  <section id="data">
+    <span class="num">1</span>
+    <h2>Data yang kami kumpulkan</h2>
+    <p>Data dikumpulkan langsung dari input pengguna aplikasi (admin/kasir) saat mereka menjalankan operasional usaha laundry sehari-hari. Data pelanggan laundry hanya dicatat kalau staf sengaja menyimpan profil pelanggan (mis. untuk poin loyalitas) — transaksi tanpa profil tersimpan sebagai "Pelanggan Umum" tanpa data pribadi apa pun.</p>
+    <div class="wrap-table">
+    <table class="data-map">
+      <tr><th>Kategori</th><th>Data</th><th>Sumber</th></tr>
+      <tr>
+        <td><span class="pill">Akun staf</span></td>
+        <td>Nama, alamat email, kata sandi (terenkripsi), peran (admin/kasir), status aktif</td>
+        <td>Diisi saat registrasi/onboarding oleh admin usaha</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Data usaha</span></td>
+        <td>Nama usaha, nomor telepon usaha, alamat usaha, logo</td>
+        <td>Diisi oleh admin di pengaturan usaha</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Data pelanggan laundry</span></td>
+        <td>Nama, nomor telepon, alamat (opsional), saldo poin loyalitas — hanya jika staf menyimpan profil pelanggan</td>
+        <td>Diinput staf saat pelanggan bertransaksi di kasir, atas dasar hubungan layanan langsung</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Data transaksi</span></td>
+        <td>Riwayat pesanan, item layanan, status pesanan, metode &amp; nominal pembayaran</td>
+        <td>Dibuat otomatis saat staf memproses transaksi</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Sesi &amp; keamanan</span></td>
+        <td>Token sesi login (disimpan terenkripsi di penyimpanan aman perangkat — Keystore/Keychain, bukan teks biasa)</td>
+        <td>Dibuat otomatis saat login</td>
+      </tr>
+    </table>
+    </div>
+    <p style="margin-top:12px;">
+      Kami tidak meminta data kartu pembayaran, tidak mengakses kontak/galeri perangkat kecuali
+      saat admin sengaja memilih file logo usaha, dan tidak mengumpulkan data lokasi GPS.
+    </p>
+  </section>
+
+  <section id="peran">
+    <span class="num">2</span>
+    <h2>Siapa penanggung jawab data pelanggan laundry?</h2>
+    <p>
+      Kumbah Klambi adalah aplikasi B2B — penggunanya adalah usaha laundry, bukan pelanggan
+      laundry itu sendiri. Untuk kategori <b>data pelanggan laundry</b>, usaha laundry
+      (tenant) yang bersangkutan berperan sebagai <b>pengendali data</b> (data controller)
+      sesuai UU No. 27/2022 tentang Pelindungan Data Pribadi — mereka yang punya hubungan
+      layanan langsung dengan pelanggannya saat transaksi di kasir.
+    </p>
+    <p>
+      Kumbah Klambi berperan sebagai <b>pemroses data</b> (data processor): kami menyediakan
+      infrastruktur teknis (penyimpanan, keamanan, pemisahan data antar-tenant lewat
+      Row-Level Security) dan tidak menggunakan data pelanggan laundry untuk kepentingan kami
+      sendiri di luar menjalankan aplikasi.
+    </p>
+    <p>
+      Untuk data yang kami kumpulkan langsung dari Anda sebagai pengguna aplikasi (akun staf:
+      nama &amp; email saat mendaftarkan usaha), Kumbah Klambi bertindak sebagai pengendali
+      data, dan persetujuan diminta secara eksplisit saat pendaftaran.
+    </p>
+  </section>
+
+  <section id="tujuan">
+    <span class="num">3</span>
+    <h2>Tujuan penggunaan data</h2>
+    <ul>
+      <li>Menjalankan fungsi inti aplikasi: pencatatan transaksi, manajemen pelanggan, dan laporan usaha.</li>
+      <li>Autentikasi &amp; menjaga sesi login tetap aman antar-perangkat.</li>
+      <li>Memisahkan data antar-usaha (multi-tenant) — data satu usaha laundry tidak pernah terlihat oleh usaha lain.</li>
+      <li>Mendukung fitur komunikasi opsional (mis. tombol hubungi admin lewat WhatsApp).</li>
+    </ul>
+    <p>Data tidak digunakan untuk iklan tertarget, profil perilaku, atau dijual/disewakan ke pihak ketiga mana pun.</p>
+  </section>
+
+  <section id="penyimpanan">
+    <span class="num">4</span>
+    <h2>Penyimpanan &amp; keamanan</h2>
+    <ul>
+      <li>Data disimpan di infrastruktur <b>Supabase</b> (PostgreSQL terkelola) dengan Row-Level Security — setiap usaha (tenant) hanya bisa mengakses datanya sendiri secara teknis di level database, bukan hanya di level aplikasi.</li>
+      <li>Token sesi login disimpan di secure storage native perangkat (Android Keystore / iOS Keychain), bukan di penyimpanan biasa yang mudah dibaca aplikasi lain.</li>
+      <li>Unggahan berkas (mis. logo usaha) divalidasi di sisi server sebelum disimpan.</li>
+      <li>Akses admin ke akun baru dikontrol lewat token undangan sekali pakai yang kedaluwarsa otomatis.</li>
+    </ul>
+  </section>
+
+  <section id="berbagi">
+    <span class="num">5</span>
+    <h2>Berbagi data ke pihak ketiga</h2>
+    <p>
+      Kami tidak menjual atau menyewakan data pengguna. Data hanya diproses oleh
+      <b>Supabase</b> sebagai penyedia infrastruktur database &amp; autentikasi kami (data
+      processor) — bukan sebagai penerima yang menggunakan data untuk kepentingannya sendiri.
+      Kami tidak memasang SDK iklan, SDK analitik pihak ketiga, atau pustaka pelacakan lain
+      dalam aplikasi ini.
+    </p>
+  </section>
+
+  <section id="retensi">
+    <span class="num">6</span>
+    <h2>Retensi &amp; penghapusan data</h2>
+    <p>
+      Data disimpan selama akun/usaha (tenant) masih aktif menggunakan aplikasi. Data
+      <b>transaksi keuangan</b> dapat disimpan lebih lama mengikuti kewajiban pembukuan/pajak
+      yang berlaku bagi usaha di Indonesia (umumnya hingga 10 tahun sesuai ketentuan
+      perpajakan), terlepas dari status keaktifan akun. Lihat bagian "Hapus akun &amp; hak
+      Anda" di bawah untuk rincian lengkap data apa saja yang dihapus vs. dipertahankan saat
+      ada permintaan penghapusan.
+    </p>
+  </section>
+
+  <section id="izin">
+    <span class="num">7</span>
+    <h2>Izin perangkat yang digunakan</h2>
+    <div class="wrap-table">
+    <table class="data-map">
+      <tr><th>Izin</th><th>Kegunaan</th></tr>
+      <tr><td>Bluetooth (scan &amp; connect)</td><td>Menyambungkan aplikasi ke printer thermal untuk mencetak struk. Tidak dipakai untuk melacak lokasi.</td></tr>
+      <tr><td>Lokasi (khusus Android 11 ke bawah)</td><td>Disyaratkan sistem Android versi lama agar pemindaian perangkat Bluetooth berfungsi — bukan untuk mengetahui lokasi GPS Anda. Tidak diminta sama sekali di Android 12 ke atas.</td></tr>
+      <tr><td>Galeri/berkas</td><td>Hanya saat admin memilih gambar logo usaha secara manual.</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section id="hapus-akun">
+    <span class="num">8</span>
+    <h2>Hapus akun &amp; hak Anda</h2>
+    <p>
+      Pengguna aplikasi <b>Kumbah Klambi</b> (admin/pemilik usaha) dapat meminta akun beserta
+      datanya dihapus kapan saja. Berikut caranya:
+    </p>
+    <ol class="steps">
+      <li>
+        <b>Hubungi kami via WhatsApp</b>
+        Kirim pesan ke +62 812-1673-3019 (tombol di bagian Kontak bawah halaman ini) dari nomor
+        yang terdaftar, atau lewat email yang sama dengan akun login Anda.
+      </li>
+      <li>
+        <b>Sertakan informasi akun</b>
+        Cantumkan: email akun login dan nama usaha (tenant) yang terdaftar di aplikasi, supaya
+        kami bisa memverifikasi bahwa Anda adalah pemilik akun tersebut.
+      </li>
+      <li>
+        <b>Verifikasi &amp; proses penghapusan</b>
+        Setelah identitas terverifikasi, kami memproses penghapusan dalam waktu maksimal
+        <b>14 hari kerja</b> dan mengonfirmasi ke Anda saat selesai.
+      </li>
+    </ol>
+
+    <p style="margin-top:18px;"><b>Data yang dihapus vs. dipertahankan:</b></p>
+    <div class="wrap-table">
+    <table class="data-map">
+      <tr><th>Data</th><th>Status</th><th>Keterangan</th></tr>
+      <tr>
+        <td>Akun login (nama, email, kata sandi)</td>
+        <td><span class="pill">Dihapus</span></td>
+        <td>Dihapus permanen dari sistem autentikasi</td>
+      </tr>
+      <tr>
+        <td>Profil usaha (nama, telepon, alamat, logo)</td>
+        <td><span class="pill">Dihapus</span></td>
+        <td>Dihapus permanen</td>
+      </tr>
+      <tr>
+        <td>Data pelanggan laundry yang tersimpan</td>
+        <td><span class="pill">Dihapus</span></td>
+        <td>Dihapus bersama akun tenant</td>
+      </tr>
+      <tr>
+        <td>Riwayat transaksi keuangan</td>
+        <td><span class="pill keep">Dipertahankan sementara</span></td>
+        <td>Disimpan hingga maksimal 10 tahun mengikuti kewajiban pembukuan/pajak usaha di
+        Indonesia, walau akun sudah dihapus — data ini tidak lagi terhubung ke akun login
+        yang aktif</td>
+      </tr>
+    </table>
+    </div>
+
+    <p style="margin-top:18px;">
+      Anda juga bisa menghapus <b>sebagian data</b> tanpa menghapus seluruh akun — misalnya
+      menghapus satu profil pelanggan laundry tertentu langsung lewat menu "Manajemen
+      Pelanggan" di aplikasi (khusus admin), tanpa perlu menghubungi kami sama sekali. Untuk
+      permintaan penghapusan sebagian data lain, gunakan kanal kontak yang sama seperti di atas.
+    </p>
+
+    <p style="margin-top:12px;">Selain hapus akun, Anda juga berhak untuk:</p>
+    <ul>
+      <li>Meminta salinan data yang kami simpan tentang usaha/akun Anda.</li>
+      <li>Meminta koreksi data yang tidak akurat.</li>
+    </ul>
+  </section>
+
+  <section id="anak">
+    <span class="num">9</span>
+    <h2>Pengguna anak</h2>
+    <p>
+      Aplikasi ini adalah alat operasional bisnis untuk pemilik/karyawan usaha laundry dan
+      tidak ditujukan untuk digunakan oleh anak di bawah usia 13 tahun.
+    </p>
+  </section>
+
+  <section id="perubahan">
+    <span class="num">10</span>
+    <h2>Perubahan kebijakan</h2>
+    <p>
+      Kebijakan ini dapat diperbarui sewaktu-waktu mengikuti perubahan fitur aplikasi. Tanggal
+      "Berlaku sejak" di atas menunjukkan revisi terakhir. Perubahan signifikan akan
+      diinformasikan melalui aplikasi.
+    </p>
+  </section>
+
+  <footer id="kontak">
+    <div class="num">Kontak</div>
+    <p>Pertanyaan seputar privasi, atau permintaan akses/hapus akun &amp; data, hubungi:</p>
+    <div class="contact">
+      <a href="https://wa.me/6281216733019" target="_blank" rel="noopener">💬 WhatsApp +62 812-1673-3019</a>
+    </div>
+    <div class="callout" style="margin-top:16px;">
+      <b>Catatan:</b> aplikasi ini digunakan oleh usaha laundry (tenant) untuk mengelola
+      pelanggan mereka sendiri. Jika Anda adalah pelanggan sebuah laundry (bukan pengguna
+      aplikasi) dan ingin mengurus data Anda, silakan hubungi laundry tempat Anda bertransaksi
+      secara langsung — merekalah pengendali data pelanggannya (lihat bagian "Peran pengendali
+      data" di atas).
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
