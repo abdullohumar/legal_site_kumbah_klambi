@@ -279,17 +279,22 @@
       <tr>
         <td><span class="pill">Data usaha</span></td>
         <td>Nama usaha, nomor telepon usaha, alamat usaha, logo</td>
-        <td>Diisi oleh admin di pengaturan usaha</td>
+        <td>Diisi pemilik usaha saat pendaftaran, bisa diubah di pengaturan usaha</td>
       </tr>
       <tr>
         <td><span class="pill">Data pelanggan laundry</span></td>
-        <td>Nama, nomor telepon, alamat (opsional) — hanya jika staf menyimpan profil pelanggan</td>
+        <td>Nomor HP (wajib), nama dan alamat singkat (opsional) — hanya jika staf menyimpan profil pelanggan</td>
         <td>Diinput staf saat pelanggan bertransaksi di kasir, atas dasar hubungan layanan langsung</td>
       </tr>
       <tr>
         <td><span class="pill">Data transaksi</span></td>
         <td>Riwayat pesanan, item layanan, status pesanan, metode &amp; nominal pembayaran</td>
         <td>Dibuat otomatis saat staf memproses transaksi</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Data operasional</span></td>
+        <td>Shift kasir (jam buka &amp; tutup, siapa yang bertugas) dan pengeluaran usaha (keterangan, kategori, nominal, catatan)</td>
+        <td>Dicatat saat kasir membuka/menutup shift dan saat pemilik mencatat pengeluaran</td>
       </tr>
       <tr>
         <td><span class="pill">Sesi &amp; keamanan</span></td>
@@ -354,12 +359,25 @@
     <span class="num">5</span>
     <h2>Berbagi data ke pihak ketiga</h2>
     <p>
-      Kami tidak menjual atau menyewakan data pengguna. Data hanya diproses oleh
+      Kami tidak menjual atau menyewakan data pengguna. Data disimpan dan diproses oleh
       <b>Supabase</b> sebagai penyedia infrastruktur database &amp; autentikasi kami (data
       processor) — bukan sebagai penerima yang menggunakan data untuk kepentingannya sendiri.
       Saat pemilik usaha masuk dengan Google, proses login ditangani oleh <b>Google</b>
       (Google Sign-In) sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>;
       kami hanya menerima nama, email, ID akun, dan foto profil yang Anda setujui untuk dibagikan.
+    </p>
+    <p>
+      Saat staf menekan tombol kirim notifikasi ke pelanggan atau membagikan struk, aplikasi
+      membuka <b>WhatsApp</b> (atau aplikasi pilihan staf) berisi nomor HP pelanggan, nama, dan
+      ringkasan nota. Pesan baru terkirim setelah staf menekan kirim di aplikasi tersebut, dan
+      selanjutnya diproses sesuai kebijakan privasi aplikasi itu.
+    </p>
+    <p>
+      Huruf (font) aplikasi diunduh dari layanan <b>Google Fonts</b> saat pertama dipakai, sehingga
+      Google menerima alamat IP perangkat untuk permintaan tersebut. Tidak ada data akun, usaha,
+      atau pelanggan yang dikirim ke Google Fonts.
+    </p>
+    <p>
       Kami tidak memasang SDK iklan, SDK analitik pihak ketiga, atau pustaka pelacakan lain
       dalam aplikasi ini.
     </p>
@@ -395,15 +413,15 @@
     <span class="num">8</span>
     <h2>Hapus akun &amp; hak Anda</h2>
     <p>
-      Pengguna aplikasi <b>Kumbah Klambi</b> (admin/pemilik usaha) dapat meminta akun beserta
-      datanya dihapus kapan saja. Berikut caranya:
+      Pemilik usaha pengguna <b>Kumbah Klambi</b> dapat meminta akun usahanya beserta datanya
+      dihapus kapan saja. Berikut caranya:
     </p>
-    <p>Di aplikasi, halaman ini bisa dibuka dari <b>Menu → Pengaturan &amp; Privasi → Hapus akun &amp; data</b>.</p>
+    <p>Di aplikasi, halaman ini bisa dibuka dari <b>Lainnya → Pengaturan &amp; Privasi → Hapus akun &amp; data</b>.</p>
     <ol class="steps">
       <li>
         <b>Hubungi kami via WhatsApp</b>
-        Kirim pesan ke +62 877-1386-9447 (tombol di bagian Kontak bawah halaman ini) dari nomor
-        yang terdaftar, atau lewat email yang sama dengan akun login Anda.
+        Kirim pesan ke <b>+62 877-1386-9447</b> (tombol di bagian Kontak bawah halaman ini),
+        sebaiknya dari nomor telepon usaha yang terdaftar di aplikasi.
       </li>
       <li>
         <b>Sertakan informasi akun</b>
@@ -448,8 +466,11 @@
 
     <p style="margin-top:18px;">
       Anda juga bisa menghapus <b>sebagian data</b> tanpa menghapus seluruh akun — misalnya
-      menghapus satu profil pelanggan laundry tertentu langsung lewat menu "Manajemen
-      Pelanggan" di aplikasi (khusus admin), tanpa perlu menghubungi kami sama sekali. Untuk
+      menghapus satu profil pelanggan laundry tertentu langsung lewat menu <b>Lainnya → Pelanggan</b> di
+      aplikasi (khusus pemilik usaha), tanpa perlu menghubungi kami sama sekali.
+      Akun kasir bisa dinonaktifkan pemilik usaha di menu <b>Lainnya → Manajemen Karyawan / Kasir</b>;
+      untuk menghapus akun kasir secara permanen, pemilik usaha atau kasir yang bersangkutan
+      bisa menghubungi kami. Untuk
       permintaan penghapusan sebagian data lain, gunakan kanal kontak yang sama seperti di atas.
     </p>
 
@@ -474,8 +495,8 @@
     <h2>Perubahan kebijakan</h2>
     <p>
       Kebijakan ini dapat diperbarui sewaktu-waktu mengikuti perubahan fitur aplikasi. Tanggal
-      "Berlaku sejak" di atas menunjukkan revisi terakhir. Perubahan signifikan akan
-      diinformasikan melalui aplikasi.
+      "Berlaku sejak" di atas menunjukkan revisi terakhir. Perubahan diumumkan di halaman ini,
+      yang selalu bisa dibuka dari menu <b>Lainnya</b> di aplikasi.
     </p>
   </section>
 
