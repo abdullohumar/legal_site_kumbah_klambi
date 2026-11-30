@@ -229,7 +229,7 @@
 
   <div class="hero">
     <h1>Kebijakan Privasi</h1>
-    <p class="meta">Berlaku sejak 20 September 2026 · Aplikasi Kumbah Klambi (kasir &amp; manajemen laundry)</p>
+    <p class="meta">Berlaku sejak 30 November 2026 · Aplikasi Kumbah Klambi (kasir &amp; manajemen laundry)</p>
   </div>
 
   <nav class="toc">
@@ -262,14 +262,19 @@
   <section id="data">
     <span class="num">1</span>
     <h2>Data yang kami kumpulkan</h2>
-    <p>Data dikumpulkan langsung dari input pengguna aplikasi (admin/kasir) saat mereka menjalankan operasional usaha laundry sehari-hari. Data pelanggan laundry hanya dicatat kalau staf sengaja menyimpan profil pelanggan (mis. untuk poin loyalitas) — transaksi tanpa profil tersimpan sebagai "Pelanggan Umum" tanpa data pribadi apa pun.</p>
+    <p>Data dikumpulkan langsung dari input pengguna aplikasi (admin/kasir) saat mereka menjalankan operasional usaha laundry sehari-hari. Data pelanggan laundry hanya dicatat kalau staf sengaja menyimpan profil pelanggan — transaksi tanpa profil tersimpan sebagai "Pelanggan Umum" tanpa data pribadi apa pun.</p>
     <div class="wrap-table">
     <table class="data-map">
       <tr><th>Kategori</th><th>Data</th><th>Sumber</th></tr>
       <tr>
-        <td><span class="pill">Akun staf</span></td>
-        <td>Nama, alamat email, kata sandi (terenkripsi), peran (admin/kasir), status aktif</td>
-        <td>Diisi saat registrasi/onboarding oleh admin usaha</td>
+        <td><span class="pill">Akun pemilik usaha</span></td>
+        <td>Nama, alamat email, ID akun Google, dan foto profil Google (jika ada), peran, status aktif. Pemilik usaha masuk dengan Google, jadi kami tidak menyimpan kata sandi pemilik.</td>
+        <td>Dikirim Google saat Anda memilih "Masuk dengan Google" dan menyetujuinya di layar Google</td>
+      </tr>
+      <tr>
+        <td><span class="pill">Akun kasir</span></td>
+        <td>Nama, alamat email, kata sandi (terenkripsi), peran, status aktif</td>
+        <td>Dibuat oleh pemilik usaha di menu pengelolaan kasir</td>
       </tr>
       <tr>
         <td><span class="pill">Data usaha</span></td>
@@ -278,7 +283,7 @@
       </tr>
       <tr>
         <td><span class="pill">Data pelanggan laundry</span></td>
-        <td>Nama, nomor telepon, alamat (opsional), saldo poin loyalitas — hanya jika staf menyimpan profil pelanggan</td>
+        <td>Nama, nomor telepon, alamat (opsional) — hanya jika staf menyimpan profil pelanggan</td>
         <td>Diinput staf saat pelanggan bertransaksi di kasir, atas dasar hubungan layanan langsung</td>
       </tr>
       <tr>
@@ -341,7 +346,7 @@
       <li>Data disimpan di infrastruktur <b>Supabase</b> (PostgreSQL terkelola) dengan Row-Level Security — setiap usaha (tenant) hanya bisa mengakses datanya sendiri secara teknis di level database, bukan hanya di level aplikasi.</li>
       <li>Token sesi login disimpan di secure storage native perangkat (Android Keystore / iOS Keychain), bukan di penyimpanan biasa yang mudah dibaca aplikasi lain.</li>
       <li>Unggahan berkas (mis. logo usaha) divalidasi di sisi server sebelum disimpan.</li>
-      <li>Akses admin ke akun baru dikontrol lewat token undangan sekali pakai yang kedaluwarsa otomatis.</li>
+      <li>Usaha baru hanya bisa didaftarkan lewat akun Google pemiliknya, dan akun kasir hanya bisa dibuat oleh pemilik usaha lewat server.</li>
     </ul>
   </section>
 
@@ -352,6 +357,9 @@
       Kami tidak menjual atau menyewakan data pengguna. Data hanya diproses oleh
       <b>Supabase</b> sebagai penyedia infrastruktur database &amp; autentikasi kami (data
       processor) — bukan sebagai penerima yang menggunakan data untuk kepentingannya sendiri.
+      Saat pemilik usaha masuk dengan Google, proses login ditangani oleh <b>Google</b>
+      (Google Sign-In) sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>;
+      kami hanya menerima nama, email, ID akun, dan foto profil yang Anda setujui untuk dibagikan.
       Kami tidak memasang SDK iklan, SDK analitik pihak ketiga, atau pustaka pelacakan lain
       dalam aplikasi ini.
     </p>
@@ -390,6 +398,7 @@
       Pengguna aplikasi <b>Kumbah Klambi</b> (admin/pemilik usaha) dapat meminta akun beserta
       datanya dihapus kapan saja. Berikut caranya:
     </p>
+    <p>Di aplikasi, halaman ini bisa dibuka dari <b>Menu → Pengaturan &amp; Privasi → Hapus akun &amp; data</b>.</p>
     <ol class="steps">
       <li>
         <b>Hubungi kami via WhatsApp</b>
@@ -413,7 +422,7 @@
     <table class="data-map">
       <tr><th>Data</th><th>Status</th><th>Keterangan</th></tr>
       <tr>
-        <td>Akun login (nama, email, kata sandi)</td>
+        <td>Akun login pemilik &amp; kasir (nama, email, kata sandi kasir, tautan akun Google)</td>
         <td><span class="pill">Dihapus</span></td>
         <td>Dihapus permanen dari sistem autentikasi</td>
       </tr>
